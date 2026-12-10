@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-main: #09131d;
+  --bg-sidebar: #0c1824;
+  --bg-card: #101e2c;
+  --bg-card-elevated: #152638;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --accent-teal: #18b99a;
+  --accent-teal-soft: rgba(24, 185, 154, 0.16);
+  --accent-red: #ef4444;
+  --accent-red-soft: rgba(239, 68, 68, 0.16);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.16);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: #23384e; border-radius: 3px; }
+
+.app-shell { display: flex; min-height: 100vh; }
+
+.left-rail {
+  width: 68px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+  flex-shrink: 0;
+}
+
+.rail-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  transition: all 0.2s ease;
+  margin-bottom: 0.65rem;
+  text-decoration: none;
+}
+
+.rail-btn:hover,
+.rail-btn.active {
+  background-color: var(--accent-teal-soft);
+  color: var(--accent-teal);
+}
+
+.top-navbar {
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.5rem;
+}
+
+.brand-title { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+.brand-title span { color: var(--accent-teal); }
+
+.shop-pill-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 6px;
+  padding: 2px 9px;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.shop-pill-trigger:hover {
+  background: rgba(24, 185, 154, 0.14);
+  border-color: rgba(24, 185, 154, 0.38);
+  color: #ffffff;
+}
+
+.inline-shop-input {
+  background-color: #0d1926;
+  border: 1px solid var(--accent-teal);
+  color: #f1f5f9;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  min-width: 220px;
+  outline: none;
+}
+
+.ledger-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.kpi-card-in {
+  background: linear-gradient(135deg, #102a30 0%, #101e2c 75%);
+  border: 1px solid rgba(24, 185, 154, 0.25);
+}
+
+.kpi-card-out {
+  background: linear-gradient(135deg, #2b1822 0%, #101e2c 75%);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.kpi-card-net {
+  background: linear-gradient(135deg, #2c2519 0%, #101e2c 75%);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.kpi-card-udhaar {
+  background: linear-gradient(135deg, #1e1b38 0%, #101e2c 75%);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+}
+
+.kpi-amount { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+
+.badge-credit {
+  background-color: var(--accent-teal-soft);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  font-weight: 600;
+  padding: 0.25em 0.6em;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.badge-debit {
+  background-color: var(--accent-red-soft);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  font-weight: 600;
+  padding: 0.25em 0.6em;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+.badge-pending {
+  background-color: var(--accent-amber-soft);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  font-weight: 600;
+  padding: 0.22em 0.55em;
+  border-radius: 6px;
+  font-size: 0.7rem;
+}
+
+.badge-overdue {
+  background-color: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  font-weight: 600;
+  padding: 0.22em 0.55em;
+  border-radius: 6px;
+  font-size: 0.7rem;
+}
+
+.badge-paid {
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-weight: 500;
+  padding: 0.22em 0.55em;
+  border-radius: 6px;
+  font-size: 0.7rem;
+}
+
+.dark-input,
+.dark-select {
+  background-color: #0d1926 !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+}
+
+.dark-input:focus,
+.dark-select:focus {
+  border-color: var(--accent-teal) !important;
+  box-shadow: 0 0 0 0.2rem rgba(24, 185, 154, 0.18) !important;
+}
+
+.pill-tab {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.38rem 0.85rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.pill-tab:hover { color: var(--text-primary); background-color: rgba(255, 255, 255, 0.04); }
+.pill-tab.active { background-color: #182b3e; border-color: var(--border-subtle); color: var(--text-primary); }
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(24, 185, 154, 0.14);
+  border: 1px solid rgba(24, 185, 154, 0.35);
+  color: #5eead4;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.filter-chip button {
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ledger-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border-subtle);
+  font-size: 0.84rem;
+  margin-bottom: 0;
+}
+
+.ledger-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.7rem;
+}
+
+.ledger-table td { vertical-align: middle; padding: 0.7rem 0.45rem; }
+
+.btn-teal {
+  background-color: var(--accent-teal);
+  color: #042f2e;
+  font-weight: 600;
+  border: none;
+  border-radius: 9px;
+  transition: all 0.2s;
+}
+
+.btn-teal:hover { background-color: #14a387; color: #042f2e; }
+
+.undo-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1080;
+  background-color: #152638;
+  border: 1px solid rgba(24, 185, 154, 0.45);
+  color: #f1f5f9;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: slideUp 0.22s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, #122c38 0%, #09131d 60%);
+  padding: 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+kbd {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.print-only-header { display: none; }
+
+@media print {
+  body { background: #ffffff !important; color: #000000 !important; }
+  .left-rail, .top-navbar, .no-print, .undo-toast { display: none !important; }
+  .print-only-header {
+    display: block !important;
+    border-bottom: 2px solid #000;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .ledger-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+  .ledger-table { --bs-table-color: #000000 !important; }
+}
+
+@media (max-width: 768px) {
+  .left-rail { display: none; }
+}
