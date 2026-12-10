@@ -116,7 +116,7 @@ export function AuthProvider({ children }) {
     // 2. Demo admin account comes pre-configured with Shree Ganesh General Store
     if (normalizedEmail === 'admin@dukaanledger.in') {
       const demoOwner = {
-        name: 'Soham Bhamre (Owner)',
+        name: 'Soham Bramhe (Owner)',
         email: normalizedEmail,
         shopName: 'Shree Ganesh General Store',
         gstin: '27AABCS1429B1Z5',
